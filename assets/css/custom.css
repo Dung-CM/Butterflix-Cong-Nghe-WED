@@ -1,0 +1,59 @@
+/*
+ * BƯỚC 23: CSS CHO BANNER QUẢNG CÁO (MODAL)
+ */
+
+/* Lớp phủ (overlay) che mờ toàn trang */
+.modal-overlay {
+  position: fixed; /* Ghim vào màn hình */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75); /* Màu đen mờ 75% */
+  z-index: 999; /* Nằm trên mọi thứ */
+
+  /* Mặc định sẽ bị ẩn (dùng class 'hidden' của Tailwind) */
+}
+
+/* Khung chứa nội dung (cái banner) */
+.modal-content {
+  position: fixed; /* Ghim vào màn hình */
+  top: 50%; /* Căn giữa */
+  left: 50%; /* Căn giữa */
+  transform: translate(-50%, -50%); /* Kỹ thuật căn giữa */
+  z-index: 1000; /* Nằm trên lớp phủ */
+
+  /* Mặc định sẽ bị ẩn (dùng class 'hidden' của Tailwind) */
+}
+
+/* ---------------------------------------------------------
+   BƯỚC 36: VIDEO BACKGROUND
+--------------------------------------------------------- */
+
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1; /* Nằm dưới cùng, sau tất cả nội dung */
+  object-fit: cover; /* Đảm bảo video lấp đầy màn hình không bị méo */
+}
+
+/* Lớp phủ tối đè lên video để chữ dễ đọc hơn */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Màu đen mờ 60% */
+  z-index: 0; /* Nằm trên video nhưng dưới form */
+}
+
+/* Form kính mờ vẫn giữ nguyên, chỉ cần đảm bảo z-index cao hơn */
+.glass-panel {
+  position: relative;
+  z-index: 10; /* Nổi lên trên cùng */
+  /* ... các thuộc tính cũ giữ nguyên ... */
+}
